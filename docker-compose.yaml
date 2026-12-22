@@ -1,0 +1,10 @@
+services:
+  access-sync:
+    container_name: access-sync
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ${AUTHELIA_CONFIG_DIR:?set in .env}:/authelia:ro   # directory with db.sqlite3
+      - ./ssh:/ssh:ro
+      - ./state:/state
